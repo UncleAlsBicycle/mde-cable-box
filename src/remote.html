@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Cable Box">
+<link rel="apple-touch-icon" href="/icon.png">
+<link rel="icon" type="image/png" sizes="180x180" href="/icon.png">
+<title>Cable Box Remote</title>
+<style>
+@font-face { font-family: Wide; src: url(/font/wide); font-display: swap; }
+@font-face { font-family: Condensed; src: url(/font/condensed); font-display: swap; }
+/* These six colors and the background are replaced live with the ones MDE.tv is using. */
+:root { --primary-color: #12191f; --primary-color-light: #1a272b; --secondary-color: #04080b;
+  --text-color: #fff; --link-color: #fff105; --terminal-color: #25ff06;
+  --u: min(1.04vw, .535dvh, 4.3px);   /* everything scales from this, so the remote always fits the screen */
+  --rubber: color-mix(in srgb, var(--secondary-color), #6b6b6b 38%);
+  --rubber-hi: color-mix(in srgb, var(--rubber), #fff 28%);
+  --rubber-lo: color-mix(in srgb, var(--rubber), #000 55%); }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { height: 100%; margin: 0; overscroll-behavior: none; overflow: hidden; }
+body { color: var(--text-color); font-family: Arial, Helvetica, sans-serif; user-select: none; -webkit-user-select: none;
+  background: linear-gradient(45deg, #141a1d 25%, #0d1213 50%, #0d1516 75%, #111a1b 100%); }
+#bg { position: fixed; inset: 0; z-index: -1; }
+main { position: absolute; inset: 0; margin: auto; width: calc(90 * var(--u)); height: calc(184 * var(--u));
+  display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+  padding: calc(3 * var(--u)) calc(6 * var(--u)) calc(5 * var(--u));
+  border-radius: calc(7 * var(--u)) calc(7 * var(--u)) calc(17 * var(--u)) calc(17 * var(--u));
+  background:
+    linear-gradient(90deg, #0007, #fff2 5%, #fff0 14%, #0000 84%, #0005 96%, #0009),
+    linear-gradient(color-mix(in srgb, var(--primary-color-light), #888 22%), color-mix(in srgb, var(--primary-color), #555 14%));
+  box-shadow: inset 0 calc(.6 * var(--u)) 0 #fff4, inset 0 calc(-1.4 * var(--u)) 0 #0008,
+    0 0 0 calc(.5 * var(--u)) #000, calc(1.5 * var(--u)) calc(2 * var(--u)) calc(4 * var(--u)) #000b; }
+#ir { width: calc(34 * var(--u)); height: calc(5 * var(--u)); border-radius: calc(1.2 * var(--u));
+  background: linear-gradient(#5a1010, #1c0202); box-shadow: inset 0 calc(.4 * var(--u)) 0 #fff3, 0 0 0 calc(.5 * var(--u)) #000; }
+#ir.on { background: linear-gradient(#ff5a4a, #b01010); }
+#lcd { width: 100%; height: calc(33 * var(--u)); padding: calc(2.5 * var(--u)) calc(3.5 * var(--u)); overflow: hidden;
+  color: var(--terminal-color); border-radius: calc(2 * var(--u));
+  background: repeating-linear-gradient(#0000 0 2px, #0003 2px 3px), var(--secondary-color);
+  box-shadow: inset 0 0 calc(4 * var(--u)) #000, 0 0 0 calc(1.2 * var(--u)) #0b0b0b, 0 calc(1.7 * var(--u)) 0 #fff3; }
+#lcd div { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: 1.4; }
+#channel, #title, #next { font-size: max(11px, calc(3.5 * var(--u))); }
+#series { font-family: Wide, Arial, sans-serif; font-size: calc(5.2 * var(--u)); }
+#next { opacity: .8; }
+#bar { height: calc(1.6 * var(--u)); margin: calc(1 * var(--u)) 0; border: 1px solid currentColor; }
+#bar i { display: block; height: 100%; width: 0; background: currentColor; }
+
+button { appearance: none; border: 0; padding: 0; background: none; color: inherit; font: inherit; touch-action: none; cursor: pointer; }
+button:focus-visible { outline: 2px solid var(--link-color); outline-offset: 2px; }
+.cap, .rocker, #nums button, #ring, #ok {
+  background: linear-gradient(var(--rubber-hi), var(--rubber) 35%, var(--rubber-lo));
+  box-shadow: inset 0 calc(.4 * var(--u)) 0 #fff5, 0 calc(1.1 * var(--u)) 0 #000, 0 0 0 calc(.5 * var(--u)) #000c; }
+
+/* small keys, with the name printed on the plastic under them */
+#pad { position: relative; width: 100%; height: calc(64 * var(--u)); }
+.key { position: absolute; width: calc(18 * var(--u)); display: grid; justify-items: center; gap: calc(1.7 * var(--u)); }
+.key .cap { width: calc(14 * var(--u)); height: calc(8 * var(--u)); border-radius: calc(4 * var(--u)); }
+.key span { font: 700 max(10px, calc(3.1 * var(--u)))/1 Arial, sans-serif; text-transform: uppercase; white-space: nowrap; text-shadow: 0 1px 0 #000; }
+.key.down .cap { transform: translateY(calc(.8 * var(--u))); box-shadow: inset 0 calc(.6 * var(--u)) calc(1 * var(--u)) #000, 0 0 0 calc(.5 * var(--u)) #000c; }
+.key.lit .cap { background: var(--link-color); }
+.tl { left: 0; top: 0; } .tr { right: 0; top: 0; } .bl { left: 0; bottom: 0; } .br { right: 0; bottom: 0; }
+
+/* the arrow ring: four quarter keys, turned 45 degrees */
+#ring { position: absolute; inset: 0; margin: auto; width: calc(54 * var(--u)); height: calc(54 * var(--u)); border-radius: 50%; }
+#ring > div { position: absolute; inset: 0; display: grid; grid-template: 1fr 1fr / 1fr 1fr; gap: calc(.5 * var(--u));
+  border-radius: 50%; overflow: hidden; transform: rotate(45deg); }
+#ring > div button { display: grid; place-items: center; box-shadow: 0 0 0 calc(.5 * var(--u)) #0006; }
+#ring > div button.down { background: #0007; }
+.tri { width: calc(7 * var(--u)); height: calc(6 * var(--u)); background: var(--text-color); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+[data-k=up] .tri { transform: translate(-25%, -25%) rotate(-45deg); }
+[data-k=right] .tri { transform: translate(25%, -25%) rotate(45deg); }
+[data-k=down] .tri { transform: translate(25%, 25%) rotate(135deg); }
+[data-k=left] .tri { transform: translate(-25%, 25%) rotate(225deg); }
+#ok { position: absolute; inset: 0; margin: auto; width: calc(21 * var(--u)); height: calc(21 * var(--u)); border-radius: 50%;
+  color: var(--link-color); font: 700 calc(6 * var(--u))/1 Arial, sans-serif; }
+#ok.down { box-shadow: inset 0 calc(.8 * var(--u)) calc(1.5 * var(--u)) #000, 0 0 0 calc(.5 * var(--u)) #000c; }
+
+/* volume and channel rockers either side of the numbers */
+#low { width: 100%; display: flex; justify-content: space-between; align-items: center; }
+.rock { display: grid; justify-items: center; gap: calc(1.8 * var(--u)); font: 700 calc(3.6 * var(--u))/1 Arial, sans-serif; text-shadow: 0 1px 0 #000; }
+.rocker { width: calc(16 * var(--u)); height: calc(38 * var(--u)); border-radius: calc(5 * var(--u)); display: grid; grid-template-rows: 1fr 1fr; overflow: hidden; }
+.rocker button { display: grid; place-items: center; }
+.rocker button + button { border-top: calc(.5 * var(--u)) solid #0009; }
+.rocker button.down { background: #0007; }
+.plus, .minus { width: calc(6 * var(--u)); height: calc(6 * var(--u));
+  background: linear-gradient(var(--text-color) 0 0) center / 100% 24% no-repeat; }
+.plus { background: linear-gradient(var(--text-color) 0 0) center / 100% 24% no-repeat, linear-gradient(var(--text-color) 0 0) center / 24% 100% no-repeat; }
+#nums { display: grid; grid-template: 1fr 1fr / 1fr 1fr; gap: calc(4 * var(--u)) calc(4.5 * var(--u)); }
+#nums button { width: calc(16 * var(--u)); height: calc(13 * var(--u)); border-radius: calc(3 * var(--u)); font: 700 calc(6.5 * var(--u))/1 Arial, sans-serif; text-shadow: 0 1px 0 #000; }
+#nums button.down { transform: translateY(calc(.8 * var(--u))); box-shadow: inset 0 calc(.6 * var(--u)) calc(1 * var(--u)) #000, 0 0 0 calc(.5 * var(--u)) #000c; }
+
+#foot { width: 100%; display: flex; align-items: center; justify-content: space-between; padding: 0 calc(3 * var(--u)); }
+#foot b { font: 400 calc(6.5 * var(--u))/1 Condensed, Impact, sans-serif; text-transform: uppercase; text-shadow: 0 1px 0 #000; }
+#foot b span { color: var(--link-color); }
+#foot .key { position: static; width: calc(20 * var(--u)); }
+#foot .cap { background: linear-gradient(#e2473a, #a81712 40%, #5c0805); }
+#msg { position: fixed; inset: 0; display: none; place-items: center; text-align: center; padding: 32px; background: #000d; }
+#msg.on { display: grid; }
+#msg p { font: 18px/1.5 Arial, sans-serif; max-width: 320px; }
+#add, #tv { position: fixed; inset: 0; display: none; place-items: center; padding: 20px; background: #000c; }
+#add.on, #tv.on { display: grid; }
+#add > div, #tv > div { width: 100%; max-width: 340px; padding: 20px; border-radius: 10px; color: var(--text-color); text-align: center;
+  background: linear-gradient(var(--primary-color-light), var(--primary-color)); box-shadow: 0 0 0 2px #000, 5px 6px 0 #000; }
+#add img { width: 72px; height: 72px; border-radius: 16px; box-shadow: 0 0 0 2px #000; }
+#add h1, #tv h1 { margin: 12px 0 8px; font: 400 24px/1.1 Condensed, Impact, sans-serif; text-transform: uppercase; color: var(--link-color); }
+#add ol { margin: 0 0 18px; padding-left: 24px; text-align: left; font-size: 16px; line-height: 1.5; }
+#add button, #tv button { width: 100%; min-height: 48px; margin-top: 10px; border-radius: 8px; font-weight: 700; font-size: 16px; touch-action: manipulation;
+  background: linear-gradient(var(--rubber-hi), var(--rubber) 35%, var(--rubber-lo)); box-shadow: inset 0 1px 0 #fff5, 0 3px 0 #000, 0 0 0 2px #000c; }
+#add #done, #tv #allow { color: var(--link-color); }
+</style>
+</head>
+<body>
+<div id="bg"></div>
+<main>
+  <i id="ir"></i>
+  <section id="lcd" aria-live="polite">
+    <div id="channel">Connecting</div><div id="series"></div><div id="title"></div>
+    <div id="bar"><i></i></div><div id="next"></div>
+  </section>
+  <section id="pad">
+    <div id="ring">
+      <div>
+        <button data-k="up" aria-label="Up"><i class="tri"></i></button>
+        <button data-k="right" aria-label="Right"><i class="tri"></i></button>
+        <button data-k="left" aria-label="Left"><i class="tri"></i></button>
+        <button data-k="down" aria-label="Down"><i class="tri"></i></button>
+      </div>
+      <button data-k="ok" id="ok">OK</button>
+    </div>
+    <button data-k="back" class="key tl"><i class="cap"></i><span>Back</span></button>
+    <button data-k="full" class="key tr"><i class="cap"></i><span id="full">Full</span></button>
+    <button data-k="mute" class="key bl" id="mute"><i class="cap"></i><span>Mute</span></button>
+    <button data-k="info" class="key br"><i class="cap"></i><span>Info</span></button>
+  </section>
+  <section id="low">
+    <div class="rock"><div class="rocker">
+      <button data-k="volup" aria-label="Volume up"><i class="plus"></i></button>
+      <button data-k="voldown" aria-label="Volume down"><i class="minus"></i></button></div>VOL</div>
+    <div id="nums"><button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button><button data-k="4">4</button></div>
+    <div class="rock"><div class="rocker">
+      <button data-k="chup" aria-label="Channel up"><i class="plus"></i></button>
+      <button data-k="chdown" aria-label="Channel down"><i class="minus"></i></button></div>CH</div>
+  </section>
+  <section id="foot"><b>MDE.tv <span>Cable Box</span></b>
+    <button data-k="site" class="key"><i class="cap"></i><span id="site">MDE site</span></button></section>
+</main>
+<div id="add" role="dialog" aria-modal="true" aria-labelledby="add-title"><div>
+  <img src="/icon.png" alt=""><h1 id="add-title">Keep this remote handy</h1><ol></ol>
+  <button id="done">I've done this</button><button id="later">Not now</button>
+</div></div>
+<div id="tv" role="dialog" aria-modal="true" aria-labelledby="tv-title"><div>
+  <h1 id="tv-title"></h1><p>Only allow it if your TV is showing this number.</p>
+  <button id="allow">Allow</button><button id="deny">Don't allow</button>
+</div></div>
+<div id="msg"><p></p></div>
+<script>
+const $ = id => document.getElementById(id);
+const post = (path, value) => fetch(path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(value) });
+const say = t => { $('msg').firstElementChild.textContent = t; $('msg').classList.toggle('on', !!t); };
+
+function paint(t) {
+  if (!t) return;
+  for (const [k, v] of Object.entries(t.colors))
+    if (/^--[a-z-]+$/.test(k) && CSS.supports('color', v)) document.documentElement.style.setProperty(k, v);
+  const ok = /^https:\/\/([a-z0-9-]+\.)*mde\.tv\/[^"'()\\\s]+$/.test(t.background || '');
+  $('bg').style.background = ok ? `url("${t.background}") center top / ${t.cover ? 'cover' : 'auto'}` : '';
+}
+let tvCode = null;
+function show(s) {
+  tvCode = s.tv || null;
+  $('tv').classList.toggle('on', !!tvCode);
+  $('tv-title').textContent = `TV ${tvCode} wants to show Cable Box`;
+  if (s.offline || s.elsewhere) {
+    $('channel').textContent = s.offline ? 'Cable Box is loading' : 'Finish on the TV or PC';
+    for (const id of ['series', 'title', 'next']) $(id).textContent = '';
+    return;
+  }
+  paint(s.theme);
+  const n = s.now || {};
+  $('channel').textContent = s.siteView ? 'MDE.tv site is open' : [n.channel, n.time].filter(Boolean).join('  |  ');
+  $('series').textContent = s.siteView ? 'Tap Cable Box to go back' : n.series || '';
+  $('title').textContent = s.notice || n.title || '';
+  $('next').textContent = n.next || '';
+  $('bar').firstElementChild.style.width = (Number(n.progress) || 0) + '%';
+  $('site').textContent = s.siteView ? 'Cable Box' : 'MDE site';
+  $('full').textContent = s.full ? 'Guide' : 'Full';
+  $('mute').classList.toggle('lit', s.muted);
+}
+
+const REPEAT = new Set(['up', 'down', 'left', 'right', 'volup', 'voldown']);
+let busy = false, irTimer = 0;
+async function press(k) {
+  if (busy) return;
+  busy = true;
+  $('ir').classList.add('on'); clearTimeout(irTimer); irTimer = setTimeout(() => $('ir').classList.remove('on'), 140);
+  try { const r = await post('/press', k); if (r.status === 401) say('Scan the code on your TV again to pair this phone.'); }
+  catch { $('channel').textContent = 'Looking for your PC'; }
+  finally { busy = false; }
+}
+for (const b of document.querySelectorAll('main button')) {
+  let hold, rep;
+  const stop = () => { clearTimeout(hold); clearInterval(rep); b.classList.remove('down'); };
+  b.addEventListener('pointerdown', e => {
+    if (e.button) return;
+    b.classList.add('down'); navigator.vibrate?.(12); press(b.dataset.k);
+    if (REPEAT.has(b.dataset.k)) hold = setTimeout(() => { rep = setInterval(() => press(b.dataset.k), 160); }, 450);
+  });
+  for (const t of ['pointerup', 'pointerleave', 'pointercancel']) b.addEventListener(t, stop);
+  b.addEventListener('click', e => { if (e.detail === 0) press(b.dataset.k); });   // keyboard and screen readers
+  b.addEventListener('contextmenu', e => e.preventDefault());
+}
+
+// Phones only allow their own "add to home screen" pop-up on public HTTPS sites, so this shows the steps instead.
+const store = { get: k => { try { return localStorage.getItem(k); } catch { return null; } },
+  set: (k, v) => { try { localStorage.setItem(k, v); } catch {} } };
+function offerIcon() {
+  const ua = navigator.userAgent, ios = /iPhone|iPad|iPod/.test(ua) || (/Mac/.test(ua) && navigator.maxTouchPoints > 1);
+  const opened = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+  if (opened || store.get('icon-added') || !(ios || /Android/.test(ua))) return;
+  const steps = ios
+    ? ['Tap the Share button (a square with an arrow). It may be behind the three dots.', 'Scroll down and tap Add to Home Screen.', 'Tap Add.']
+    : ['Tap the three-dot menu in your browser.', 'Tap Add to Home screen.', 'Tap Add, or Create shortcut.'];
+  $('add').querySelector('ol').replaceChildren(...steps.map(s => Object.assign(document.createElement('li'), { textContent: s })));
+  $('add').classList.add('on');
+}
+$('done').onclick = () => { store.set('icon-added', '1'); $('add').classList.remove('on'); };
+$('later').onclick = () => $('add').classList.remove('on');
+
+for (const [id, verb] of [['allow', 'tv-allow'], ['deny', 'tv-deny']])
+  $(id).onclick = () => { $('tv').classList.remove('on'); post('/press', `${verb}:${tvCode}`).catch(() => {}); };
+
+let feed;
+function listen() {
+  feed?.close();
+  feed = new EventSource('/state');
+  feed.onmessage = e => { say(''); show(JSON.parse(e.data)); };
+  feed.onerror = () => {
+    $('channel').textContent = 'Looking for your PC';
+    if (feed.readyState === EventSource.CLOSED) setTimeout(listen, 3000);
+  };
+}
+(async () => {
+  const key = location.hash.slice(1) || store.get('key');
+  if (key) {
+    const r = await post('/pair', key).catch(() => null);
+    if (r?.status === 401) return say('That code is out of date. Scan the one on your TV.');
+  }
+  const r = await post('/press', '').catch(() => null);          // 400 = paired, 401 = not paired
+  if (r?.status === 401) return say('Scan the code on your TV to pair this phone. Press F2 on the PC if it is hidden.');
+  if (key) {   // keep the key in the address, so the home screen icon can pair by itself
+    store.set('key', key);
+    history.replaceState(null, '', '#' + key);
+  }
+  listen();
+  offerIcon();
+})();
+document.addEventListener('visibilitychange', () => { if (!document.hidden && feed) listen(); });
+</script>
+</body>
+</html>

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/png" href="/icon.png">
+<title>Cable Box</title>
+<style>
+@font-face { font-family: Condensed; src: url(/font/condensed); font-display: swap; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #000; color: #fff; font-family: Arial, sans-serif; }
+video { position: fixed; top: 0; left: 0; width: 100%; height: 100%; object-fit: contain; background: #000; }
+#cover { position: fixed; top: 0; left: 0; width: 100%; height: 100%; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; text-align: center; background: #04080b; }
+#cover.off { display: none; }
+h1 { margin: 0 0 4vh; font: 400 12vh/1 Condensed, Impact, sans-serif; text-transform: uppercase; }
+h1 span { color: #fff105; }
+p { margin: 0; font-size: 4vh; line-height: 1.5; max-width: 80vw; }
+button { padding: 2.5vh 6vh; border: 0; background: #fff105; color: #000; font: 700 5vh Arial, sans-serif; cursor: pointer; }
+button:focus { outline: .6vh solid #fff; outline-offset: .6vh; }
+[hidden] { display: none; }
+body.playing { cursor: none; }
+</style>
+</head>
+<body>
+<video id="v" autoplay playsinline></video>
+<div id="cover"><h1>MDE.tv <span>Cable Box</span></h1><p id="msg" hidden></p><button id="go" autofocus>Press OK to start</button></div>
+<script>
+var $ = function (id) { return document.getElementById(id); };
+var wait = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
+var post = function (path, value) {
+  return fetch(path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(value) });
+};
+function say(text) {
+  $('cover').classList.toggle('off', !text);
+  document.body.classList.toggle('playing', !text);
+  $('go').hidden = true; $('msg').hidden = false; $('msg').textContent = text;
+}
+function fill() {
+  var e = document.documentElement, f = e.requestFullscreen || e.webkitRequestFullscreen;
+  try { var r = f && !document.fullscreenElement && f.call(e); if (r && r.catch) r.catch(function () {}); } catch (x) {}
+}
+
+// The first time, someone with the phone remote has to allow this TV.
+async function allowed() {
+  for (;;) {
+    var r = await post('/tv/ask', '');
+    if (r.status === 204) return;
+    var ask = await r.json();
+    say('On your phone remote, tap Allow for TV ' + ask.code);
+    for (;;) {
+      await wait(1000);
+      r = await post('/tv/wait', ask.id);
+      if (r.status === 204) return;
+      if (r.status === 403) { say('This TV was not allowed. Reload the page to ask again.'); await new Promise(function () {}); }
+      if (r.status !== 202) break;                 // expired: ask again
+    }
+  }
+}
+
+// Quality steps: 0 = 1080p, 1 = 720p, 2 = 540p. Remembered, so a slower TV starts at the right one next time.
+var level = 0;
+try { level = Math.min(2, Number(localStorage.getItem('level')) || 0); } catch (e) {}
+
+// How the last second went: is video arriving faster than this TV can show it?
+async function measure(pc, old) {
+  var now = { got: 0, shown: 0, delay: 0, out: 0, lost: 0 };
+  (await pc.getStats()).forEach(function (s) {
+    if (s.type !== 'inbound-rtp' || (s.kind || s.mediaType) !== 'video') return;
+    now.got = s.framesReceived || 0; now.shown = s.framesDecoded || 0; now.lost = s.packetsLost || 0;
+    now.drop = s.framesDropped || 0; now.how = s.decoderImplementation || '?'; now.w = s.frameWidth || 0; now.h = s.frameHeight || 0;
+    if (s.totalProcessingDelay) { now.delay = s.totalProcessingDelay; now.out = s.framesDecoded; }
+    else { now.delay = s.jitterBufferDelay || 0; now.out = s.jitterBufferEmittedCount || 0; }
+  });
+  var got = now.got - old.got, shown = now.shown - old.shown, out = now.out - old.out;
+  now.lag = out > 0 ? (now.delay - old.delay) / out : 0;
+  now.behind = now.lag > 0.7 || (got > 10 && shown < got * 0.8);
+  now.line = now.w + 'x' + now.h + ' received ' + got + ' shown ' + shown + ' dropped ' + (now.drop - (old.drop || 0)) +
+    ' lost ' + (now.lost - old.lost) + ' lag ' + Math.round(now.lag * 1000) + 'ms ' + now.how;
+  return now;
+}
+
+// Receive the picture and sound. Resolves when the connection is lost, or to reconnect at a lower quality.
+async function watch() {
+  var pc = new RTCPeerConnection(), v = $('v'), stream = new MediaStream();
+  try {
+    pc.addTransceiver('video', { direction: 'recvonly' });
+    pc.addTransceiver('audio', { direction: 'recvonly' });
+    pc.ontrack = function (e) { stream.addTrack(e.track); v.srcObject = stream; v.play().catch(function () {}); };
+    var offer = await pc.createOffer();
+    // Browsers ask for mono speech quality unless told otherwise.
+    offer.sdp = offer.sdp.replace(/useinbandfec=1/g, 'useinbandfec=1;stereo=1;sprop-stereo=1;maxaveragebitrate=256000');
+    await pc.setLocalDescription(offer);
+    for (var i = 0; i < 30 && pc.iceGatheringState !== 'complete'; i++) await wait(100);
+    var r = await post('/tv/offer', level + '\n' + pc.localDescription.sdp);
+    if (r.status === 401) return location.reload();
+    if (!r.ok) return say('Cable Box is loading');
+    await pc.setRemoteDescription({ type: 'answer', sdp: await r.json() });
+    var bad = 0, seen = false, tick = 0, slow = 0, last = { got: 0, shown: 0, delay: 0, out: 0, lost: 0 };
+    while (bad < 10) {
+      await wait(500);
+      if (pc.connectionState === 'connected') { bad = 0; if (!seen && v.videoWidth) { seen = true; say(''); } }
+      else if (pc.connectionState === 'failed' || pc.connectionState === 'closed') break;
+      else bad++;
+      if (!seen || ++tick % 2) continue;
+      last = await measure(pc, last);
+      if (tick % 10 === 0) post('/tv/stats', last.line).catch(function () {});
+      slow = tick > 6 && last.behind ? slow + 1 : 0;
+      if (slow >= 4 && level < 2) {                // reconnecting also throws away the backlog
+        level++;
+        try { localStorage.setItem('level', level); } catch (e) {}
+        post('/tv/stats', 'too slow, stepping down: ' + last.line).catch(function () {});
+        return say('Adjusting the picture for this TV');
+      }
+    }
+    say('Reconnecting');
+  } finally { pc.close(); }
+}
+
+async function run() {
+  if (!window.RTCPeerConnection) return say('This TV\'s browser cannot show live video.');
+  for (;;) {
+    try { await allowed(); await watch(); }
+    catch (e) { say('Looking for your PC'); }
+    await wait(1500);
+  }
+}
+$('go').onclick = function () { fill(); say('Connecting'); run(); };
+$('v').onclick = fill;
+$('go').focus();
+</script>
+</body>
+</html>

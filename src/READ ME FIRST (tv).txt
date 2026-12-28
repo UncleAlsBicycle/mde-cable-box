@@ -1,0 +1,16 @@
+MDE.tv CABLE BOX - TV BROWSER VERSION (beta)
+For TVs that have their own web browser.
+
+1. Double-click Install.bat.
+   If Windows shows "Windows protected your PC", click More info, then Run anyway.
+2. On your desktop, open "MDE Cable Box (sign in and theme)".
+   If Windows Firewall asks about Python, allow it.
+   Log in to MDE.tv, then scan the QR code with your phone. Close the Cable Box window when you're done.
+3. Open "MDE Cable Box (TV browser)". Keep its status window open.
+4. In your TV's browser, type the address shown in the status window and press OK.
+5. On your phone, tap Allow if the number matches the one on your TV.
+
+You need Windows 10 or 11 (64-bit), Microsoft Edge, a paid MDE.tv plan, and your PC, phone and TV on the same
+home network. The PC stays on while you watch.
+
+This is an unofficial fan project. It is not made or endorsed by MDE.tv.

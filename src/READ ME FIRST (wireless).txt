@@ -1,0 +1,15 @@
+MDE.tv CABLE BOX - WIRELESS DISPLAY VERSION (beta)
+For TVs that can act as a wireless screen for your PC (Miracast, Smart View, Screen Mirroring).
+
+1. Double-click Install.bat.
+   If Windows shows "Windows protected your PC", click More info, then Run anyway.
+2. On your desktop, open "MDE Cable Box".
+   If Windows Firewall asks about Python, allow it.
+3. Log in to MDE.tv, then scan the QR code with your phone.
+4. Press Windows + K and pick your TV. Then press Windows + P and choose Extend.
+   Cable Box moves to the TV by itself.
+
+You need Windows 10 or 11 (64-bit), Microsoft Edge, a paid MDE.tv plan, and a PC with working Wi-Fi that supports
+wireless display. Your phone and PC must be on the same home network.
+
+This is an unofficial fan project. It is not made or endorsed by MDE.tv.
