@@ -1,79 +1,65 @@
-# Set up the wireless display version
+# Wireless display setup
 
-For TVs that can act as a wireless screen for your PC. TV makers call this Miracast, Smart View, Screen Mirroring or
-Screen Share.
+This one uses your TV as a wireless second screen for your PC. Depending on the TV it's called Miracast, Smart View, Screen Mirroring or Screen Share.
 
 ![The PC connects to the TV over a direct Wi-Fi link, and the phone is the remote over the home network](images/how-wireless.png)
 
-> [!IMPORTANT]
-> This version hasn't been confirmed on a real TV yet. If your TV has a web browser, the
-> [TV browser version](tv-browser.md) is the safer choice.
+Heads up, I haven't gotten this one working on a real TV yet. If your TV has a web browser, use the [TV browser version](tv-browser.md) instead.
 
-**Before you start:**
+Your PC needs working wifi for this, even if it's plugged in with ethernet. Your phone has to be on the same network as the PC.
 
-- Your PC needs working Wi-Fi, even if it uses a network cable for the internet.
-- To check that your PC supports wireless display, run this in PowerShell and look for **Wireless Display Supported: Yes**:
+Not sure if your PC can do it? Paste this into PowerShell and look for **Wireless Display Supported: Yes**
 
-  ```powershell
-  netsh wlan show drivers
-  ```
+```powershell
+netsh wlan show drivers
+```
 
-- Your phone and PC need to be on the same home network.
+## Install it
 
-## Part 1: Install it on your PC
+1. Grab `MDE-Cable-Box-Wireless-Display.zip` from the [releases page](../../../releases/latest).
+2. Right click it and hit **Extract All**. Don't run it from inside the zip.
+3. Open the folder and double click **Install.bat**.
 
-1. Download `MDE-Cable-Box-Wireless-Display.zip` from the [latest release](../../../releases/latest).
-2. Right-click the zip and choose **Extract All**.
-3. Open the extracted folder and double-click **Install.bat**.
+Windows might throw up a "Windows protected your PC" thing because I didn't pay for a certificate. If you're cool with that, hit **More info** then **Run anyway**.
 
-Windows may show **Windows protected your PC**, because this is a small fan project without a paid certificate. If you
-trust where you downloaded it, click **More info**, then **Run anyway**.
+You'll get an **MDE Cable Box** shortcut on your desktop.
 
-You now have an **MDE Cable Box** shortcut on your desktop.
+## Log in and hook up your phone
 
-## Part 2: Sign in and connect your phone
+You only have to do this part once.
 
-You only do this once.
-
-1. Open **MDE Cable Box**. If Windows Firewall asks about Python, click **Allow**. Your phone can't connect without it.
-2. Click **Log in** and sign in to MDE.tv.
-3. Scan the QR code with your phone's camera and tap the link. Your phone is now the remote.
+1. Open **MDE Cable Box**. If the firewall asks about Python, hit **Allow** or your phone won't be able to connect.
+2. Click **Log in** and sign in to MDE.tv like normal.
+3. Scan the QR code with your phone and tap the link. That's your remote now.
 
 ![The first window, with the Log in link and the QR code marked](images/first-setup.png)
 
-## Part 3: Send it to your TV
+## Put it on the TV
 
-1. Turn on the TV. Some TVs need their **Screen Mirroring** or **Screen Share** screen open first.
-2. On the PC, press **Windows + K** and pick your TV. If the TV asks, choose **Allow**.
-3. Press **Windows + P** and choose **Extend**.
+1. Turn on the TV. Some TVs need you to open their screen mirroring app first.
+2. On your PC press **Windows + K** and pick your TV. Hit **Allow** on the TV if it asks.
+3. Press **Windows + P** and pick **Extend**.
 
 ![Press Windows and K to pick the TV, then Windows and P to choose Extend](images/wireless-keys.png)
 
-Cable Box should move to the TV and fill the screen within a few seconds. If the connection drops, reconnect with
-**Windows + K** and it moves back.
+Cable Box should jump over to the TV by itself after a few seconds. If it drops, just reconnect with **Windows + K** and it should go back.
 
-If the sound stays on the PC, click the speaker icon in the taskbar and choose the TV.
+If the sound is still coming out of your PC, click the speaker icon in the taskbar and pick the TV.
 
-## Every time after that
+## Next time
 
-1. Open **MDE Cable Box** on the PC.
-2. Press **Windows + K** and pick the TV.
-3. Use the remote on your phone.
+Open **MDE Cable Box**, press **Windows + K**, pick the TV. Close the window when you're done.
 
-To stop, close the Cable Box window.
+## Got an HDMI cable?
 
-## Using an HDMI cable instead
-
-Plug in the TV, press **Windows + P** and choose **Extend**. Then run this, changing `2` if the TV is a different screen
-number:
+You can use that instead. Plug it in, press **Windows + P**, pick **Extend**, then run this. If it shows up on the wrong screen, try a different number.
 
 ```powershell
 & "$env:USERPROFILE\MDE Cable Box\Start Cable Box.bat" --screen 2
 ```
 
-## Good to know
+## Changing your theme
 
-To change your theme, press **F4** for the normal MDE.tv site and pick a theme from your username menu. Press **F4** again
-to go back.
+Press **F4** to get the normal site, pick a theme from your username menu, then press **F4** again to go back.
 
-Next: [learn the remote](remote.md) or [fix a problem](troubleshooting.md).
+[How the remote works](remote.md) | [Something's broken](troubleshooting.md)

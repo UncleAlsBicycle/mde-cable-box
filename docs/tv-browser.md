@@ -1,82 +1,65 @@
-# Set up the TV browser version
+# TV browser setup
 
-For TVs that have their own web browser. Your PC runs Cable Box, and the TV opens it like a web page.
+This is the one to use if your TV has a web browser. Your PC does all the work and the TV just opens it like a website.
 
 ![The PC sends the picture over the home network to the TV's browser, and the phone is the remote](images/how-tv-browser.png)
 
-**Before you start:** connect the PC, phone and TV to the same home network. Don't use a guest network.
+Your PC, phone and TV all need to be on the same network. Guest wifi probably won't work.
 
-## Part 1: Install it on your PC
+## Install it
 
-1. Download `MDE-Cable-Box-TV-Browser.zip` from the [latest release](../../../releases/latest).
-2. Right-click the zip and choose **Extract All**.
-3. Open the extracted folder and double-click **Install.bat**.
+1. Grab `MDE-Cable-Box-TV-Browser.zip` from the [releases page](../../../releases/latest).
+2. Right click it and hit **Extract All**. Don't run it from inside the zip.
+3. Open the folder and double click **Install.bat**.
 
-Windows may show **Windows protected your PC**, because this is a small fan project without a paid certificate. If you
-trust where you downloaded it, click **More info**, then **Run anyway**.
+Windows might throw up a "Windows protected your PC" thing because I didn't pay for a certificate. If you're cool with that, hit **More info** then **Run anyway**.
 
-You now have two shortcuts on your desktop:
+You'll get two shortcuts on your desktop:
 
-| Shortcut | Use it to |
-|---|---|
-| **MDE Cable Box (sign in and theme)** | Sign in, or change your MDE.tv theme |
-| **MDE Cable Box (TV browser)** | Watch on your TV |
+- **MDE Cable Box (sign in and theme)** is for logging in and changing your theme
+- **MDE Cable Box (TV browser)** is the one you use to watch
 
-Only one can run at a time.
+You can only have one open at a time.
 
-## Part 2: Sign in and connect your phone
+## Log in and hook up your phone
 
-You only do this once.
+You only have to do this part once.
 
-1. Open **MDE Cable Box (sign in and theme)**. If Windows Firewall asks about Python, click **Allow**. Your phone and TV
-   can't connect without it.
-2. Click **Log in** and sign in to MDE.tv.
-3. Scan the QR code with your phone's camera and tap the link. Your phone is now the remote.
-4. Close the Cable Box window.
+1. Open **MDE Cable Box (sign in and theme)**. If the firewall asks about Python, hit **Allow** or your phone and TV won't be able to connect.
+2. Click **Log in** and sign in to MDE.tv like normal.
+3. Scan the QR code with your phone and tap the link. That's your remote now.
+4. Close the window.
 
 ![The first window, with the Log in link and the QR code marked](images/first-setup.png)
 
-## Part 3: Open it on your TV
+## Put it on the TV
 
-**1. Start it on the PC.** Open **MDE Cable Box (TV browser)**. A status window shows the address for your TV. Keep it
-open while you watch. You can also scan its QR code if your phone isn't connected yet.
+**1.** Open **MDE Cable Box (TV browser)** on your PC. A little window pops up with the address for your TV. Leave it open while you're watching.
 
 ![The status window, showing a QR code and the address for the TV](images/status-window.png)
 
-**2. Open the address on your TV.** Go to your TV's web browser (on a Samsung it's the **Internet** app) and type the
-address from **your** status window, including `http://`. Then press **OK** on the TV remote.
-
-The address in this picture is an example. Yours will be different.
+**2.** Open the web browser on your TV (on Samsung it's called **Internet**) and type in the address from your window, with the `http://` part. Yours won't be the same as the one in the picture. Then hit **OK** on the TV remote.
 
 ![A TV browser with an address typed in, showing Press OK to start](images/tv-1-open.png)
 
-**3. Allow the TV.** The first time, your TV shows a number. If your phone shows the same number, tap **Allow**.
+**3.** The first time, a number shows up on the TV. If your phone shows the same number, tap **Allow**.
 
 ![The TV shows 4827 and the phone asks whether to allow TV 4827](images/tv-2-allow.png)
 
-**4. Watch.** The guide fills the screen, and you can put the TV remote down.
+**4.** That's it, you've got a cable box. Use your phone for everything from here.
 
 ![The guide on the TV with the phone remote beside it](images/tv-3-watch.png)
 
-Bookmark the page in the TV's browser so you don't have to type the address again.
+Bookmark the page on your TV so you never have to type that address again.
 
-> [!TIP]
-> Your PC's address can change over time, which breaks the bookmark and the phone icon. To stop that, reserve the
-> address for your PC in your router's settings, usually under **DHCP** or **Address reservation**.
+## Next time
 
-## Every time after that
+Open **MDE Cable Box (TV browser)** on the PC, open the bookmark on the TV, hit **OK**. Close the window on the PC when you're done.
 
-1. Open **MDE Cable Box (TV browser)** on the PC.
-2. Open the bookmark on the TV and press **OK**.
-3. Use the remote on your phone.
+## Other stuff
 
-To stop, close the status window on the PC.
+- If the bookmark stops working, your PC's address probably changed. Check the window for the new one. You can stop that from happening by reserving your PC's address in your router settings.
+- If your TV can't keep up, the picture quality drops by itself.
+- To change your theme, close the TV version and open **MDE Cable Box (sign in and theme)**. Press **F4** to get the normal site, pick a theme from your username menu, then press **F4** again to go back.
 
-## Good to know
-
-- The channel starts when the TV connects and stops about a minute after it leaves.
-- If your TV can't keep up, Cable Box lowers the picture quality by itself and remembers the setting.
-- To change your theme, close the TV version, open **MDE Cable Box (sign in and theme)**, press **F4** for the normal
-  MDE.tv site, and pick a theme from your username menu. Press **F4** again to go back.
-
-Next: [learn the remote](remote.md) or [fix a problem](troubleshooting.md).
+[How the remote works](remote.md) | [Something's broken](troubleshooting.md)

@@ -1,81 +1,91 @@
-# Fix a problem
+# Something's broken
 
 ## On the PC
 
-**It says Cable Box is already running.**
-Look for the **MDE.tv Cable Box** window in your taskbar and close it, then try again. Only one shortcut can run at a time.
+**It says it's already running**
 
-**Install.bat says it can't copy the files.**
+It probably is. Look for the **MDE.tv Cable Box** window in your taskbar and close it, then try again.
+
+**Install.bat can't copy the files**
+
 Close Cable Box and run it again.
 
-**Install.bat says there's no runtime folder.**
-It was probably run from inside the zip. Right-click the zip, choose **Extract All**, and run it from the extracted folder.
+**Install.bat says there's no runtime folder**
 
-**The channel area says "Comes with every plan".**
-You aren't signed in, or your account has no plan. In the TV browser version, sign in with the
-**MDE Cable Box (sign in and theme)** shortcut.
+You're probably running it from inside the zip. Right click the zip, hit **Extract All**, and run it from there.
+
+**It says "Comes with every plan" where the channel should be**
+
+You're not logged in, or your account doesn't have a plan. On the TV browser version, log in with the **MDE Cable Box (sign in and theme)** shortcut.
 
 ## On your phone
 
-**The remote won't open.**
-1. Check that Cable Box is running on the PC.
-2. Check that your phone is on the same home network, not mobile data or a guest network.
-3. Check the firewall: open **Allow an app through Windows Firewall** in Windows, find **python.exe**, and tick the box for
-   your network type.
+**The remote won't load**
 
-**The home screen icon stopped working.**
-Your PC's address has probably changed. Scan the QR code again and add the icon again. To stop it happening, reserve the
-address for your PC in your router's settings.
+- Make sure Cable Box is actually running on your PC.
+- Make sure your phone is on your wifi and not on data or guest wifi.
+- Could be the firewall. Search **Allow an app through Windows Firewall** on your PC, find **python.exe** and check the box for your network.
 
-**It says the code is out of date, or asks you to scan.**
-Scan the QR code again. If you don't see one in the Cable Box window, press **F2** on the PC.
+**The icon on my home screen stopped working**
 
-## On your TV: browser version
+Your PC's address probably changed. Scan the QR code again and re-add the icon. If it keeps happening, reserve your PC's address in your router settings.
 
-**Server not found, or the page won't load.**
-- Use the number address, such as `http://192.168.1.50`, not `cablebox.local`. Many TVs can't look up `.local` names.
-- Type `http://`, not `https://`.
-- Check that the TV is on the same home network as the PC.
-- Check the firewall, as described under **On your phone**.
+**It says the code is out of date**
 
-**It keeps saying to tap Allow, but nothing shows on my phone.**
-Open the remote on your phone first. If it isn't connected yet, scan the QR code in the status window on the PC.
+Scan it again. If you don't see a QR code in the Cable Box window, press **F2** on your PC.
 
-**It says this TV's browser cannot show live video.**
-The TV's browser is too old for this version. Try the [wireless display version](wireless-display.md).
+## On the TV (browser version)
 
-**The picture is behind, or stutters.**
-Give it about 30 seconds. Cable Box lowers the quality by itself if the TV can't keep up. If it still stutters, connect the
-PC or the TV with a network cable.
+**Server not found, or the page won't load**
 
-**The picture looks soft.**
-Cable Box may have lowered the quality to keep up, and it remembers that. To start again at full quality, clear the
-browsing data in your TV's browser. You'll need to allow the TV again.
+- Use the address with the numbers, like `http://192.168.1.50`. The `cablebox.local` one won't work on some TVs.
+- Make sure it's `http://` and not `https://`.
+- Make sure the TV is on the same network as your PC.
+- Check the firewall thing from the phone section.
 
-**I want to see how well my TV is keeping up.**
-On the PC, open `tv-log.txt` in the `.mde-cablebox` folder inside your user folder.
+**It says to tap Allow but there's nothing on my phone**
 
-## On your TV: wireless display version
+Open the remote on your phone first. If you haven't set it up yet, scan the QR code in the window on your PC.
 
-**My TV isn't in the Windows + K list.**
-- Turn on Wi-Fi on the PC.
-- Open **Screen Mirroring** or **Screen Share** on the TV.
-- Move the PC closer to the TV.
+**It says my TV's browser can't show live video**
 
-**It finds the TV but won't connect.**
+Your TV's browser is too old, sorry. Try the [wireless display version](wireless-display.md).
+
+**It's laggy or choppy**
+
+Give it 30 seconds, it lowers the quality by itself if your TV can't keep up. If it's still bad, try plugging the PC or the TV in with ethernet.
+
+**It looks blurry**
+
+It probably lowered the quality and remembered it. Clear the browsing data on your TV's browser to start fresh. You'll have to allow the TV again after.
+
+**I want to see the nerd stats**
+
+Open `tv-log.txt` in the `.mde-cablebox` folder, inside your user folder on your PC.
+
+## On the TV (wireless version)
+
+**My TV isn't in the Windows + K list**
+
+- Turn on wifi on your PC.
+- Open screen mirroring on the TV.
+- Move the PC closer.
+
+**It finds the TV but won't connect**
+
+I ran into this one with my own TV. Stuff to try:
+
 1. Unplug the TV for 30 seconds.
-2. On the PC, open **Settings > Bluetooth & devices > Devices** and remove the TV if it's listed.
-3. If the PC also uses a network cable, disconnect it from your Wi-Fi network but leave Wi-Fi turned on.
-4. Try again. If it keeps failing, use the [TV browser version](tv-browser.md) if your TV has a browser.
+2. On your PC go to **Settings > Bluetooth & devices > Devices** and remove the TV if it's there.
+3. If your PC is on ethernet, disconnect from your wifi network but leave wifi turned on.
+4. Try again. If it still won't go and your TV has a browser, use the [TV browser version](tv-browser.md).
 
-**The edges are cut off.**
-Set the TV's picture size to **Fit to screen** or **Just scan**.
+**The edges are cut off**
 
-## Remove it
+Change your TV's picture size to **Fit to screen** or **Just scan**.
 
-1. Close Cable Box.
-2. Delete the **MDE Cable Box** folder in your user folder, and its desktop shortcuts.
-3. To also remove your sign-in and connected phones, delete the `.mde-cablebox` folder in your user folder.
+## Getting rid of it
 
-To disconnect every phone and TV but stay signed in, delete only `remote-key.txt` from the `.mde-cablebox` folder while
-Cable Box is closed.
+Close Cable Box, then delete the **MDE Cable Box** folder in your user folder and the desktop shortcuts. Delete the `.mde-cablebox` folder too if you want your login and phones gone.
+
+If you just want to kick every phone and TV off but stay logged in, close Cable Box and delete `remote-key.txt` from the `.mde-cablebox` folder.

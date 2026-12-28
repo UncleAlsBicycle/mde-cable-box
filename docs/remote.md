@@ -1,66 +1,63 @@
-# The phone remote
+# The remote
 
-The remote is a private web page that your PC hosts on your home network. There's no app to install, and it works the same
-way in both versions.
+Your phone is the remote. There's no app to install, it's just a web page your PC hosts on your network. It works the same in both versions.
 
-## Get it on your phone
+## Getting it on your phone
 
-1. Connect your phone to the same home network as the PC.
-2. Start Cable Box. A QR code appears in the Cable Box picture each time it starts. In the TV browser version, it's also in
-   the status window on the PC.
-3. Open your phone's camera, point it at the code, and tap the link.
+1. Get your phone on the same network as your PC.
+2. Start Cable Box. A QR code pops up every time it starts. On the TV browser version it's in the little window on your PC too.
+3. Scan it with your phone and tap the link.
 
 ![Point the phone's camera at the QR code to open the remote](images/remote-scan.png)
 
-The code goes away when you press any button on the remote. On the PC, **F2** hides it or brings it back when the Cable Box
-window is open.
+The code goes away once you press something on the remote. If the Cable Box window is open on your PC, **F2** brings it back.
 
-## Add it to your home screen
+Don't post pictures of your QR code. Anyone on your network could use your remote with it.
 
-The remote shows you how the first time you open it. Once it's added, open it like any other app, with no scanning.
+## Put it on your home screen
+
+The first time you open the remote it shows you how to add it to your home screen. Do that and you won't have to scan it every time, it opens like an app.
 
 ![The steps for iPhone and Android, with buttons for I've done this and Not now](images/remote-add.png)
 
-- **I've done this** stops the reminder.
-- **Not now** asks again next time.
+Hit **I've done this** and it stops asking. **Not now** means it'll ask again next time.
 
-On some Android phones, the icon opens as a normal browser tab. It still works the same.
+On some Androids it opens as a regular browser tab instead. Still works fine.
 
-## What each button does
+## The buttons
 
 ![The remote with every button labelled](images/remote-labelled.png)
 
-| Button | In the guide | In full screen |
+| Button | In the guide | Full screen |
 |---|---|---|
-| **Arrows** | Move around the guide | Up and down change channel. Left and right show what's playing |
-| **OK** | On a channel, or what it's showing now: watch it in full screen. On a later show: open its details | Show or hide what's playing |
-| **Back** | Close details or a pop-up | Go back to the guide |
-| **Full / Guide** | Go to full screen | Go back to the guide |
-| **Info** | Go to full screen and show what's playing | Show or hide what's playing |
-| **VOL** | Volume up or down. Hold to keep going | Same |
-| **Mute** | Sound off or on. The button lights up while muted | Same |
-| **CH** | Next or previous channel | Same |
-| **1 to 4** | Change the preview to that channel | Switch to that channel |
-| **MDE site** | Switch to the normal MDE.tv site. Press it again to come back | Same |
+| **Arrows** | Move around | Up and down change the channel, left and right show what's on |
+| **OK** | Watch the channel, or see info on a later show | Show or hide what's on |
+| **Back** | Close whatever popped up | Back to the guide |
+| **Full / Guide** | Go full screen | Back to the guide |
+| **Info** | Go full screen and show what's on | Show or hide what's on |
+| **VOL** | Volume, hold it to keep going | Same |
+| **Mute** | Mute, it lights up while it's on | Same |
+| **CH** | Channel up and down | Same |
+| **1 to 4** | Preview that channel | Go to that channel |
+| **MDE site** | Go to the regular MDE.tv site, press it again to come back | Same |
 
-The remote changes MDE.tv's own volume, not the TV's. If it's still quiet at full volume, turn up the TV.
+The volume buttons change the volume on MDE.tv, not your TV. If it's maxed out and still quiet, turn your TV up.
 
-## Watch a channel
+## Watching something
 
-Highlight a channel and press **OK**. Press **Back** to return to the guide.
+Go to a channel and hit **OK**. Hit **Back** to get back to the guide.
 
 ![Press OK on a highlighted channel and it plays in full screen](images/ok-button.png)
 
 ## Themes
 
-The remote copies the colors and background of your MDE.tv theme. MDE.tv saves themes per browser, so set yours inside
-Cable Box. The steps are at the end of each setup guide.
+The remote matches whatever MDE.tv theme you have set in Cable Box. MDE.tv saves themes per browser, so the one you picked in your normal browser won't carry over. How to change it is at the bottom of each setup guide.
 
-## Keys on the PC
+## Keyboard
 
-These work when the Cable Box window is open on the PC.
+If the Cable Box window is open on your PC you can use the keyboard too.
 
-| Key | Does |
+| Key | What it does |
 |---|---|
 | Arrows, **Enter**, **Esc** | Move, OK, Back |
 | **Page Up**, **Page Down** | Change channel |
@@ -68,4 +65,6 @@ These work when the Cable Box window is open on the PC.
 | **F** | Full screen |
 | **M** | Mute |
 | **F2** | Show or hide the QR code |
-| **F4** | Switch to the normal MDE.tv site and back |
+| **F4** | Regular MDE.tv site and back |
+
+[Something's broken](troubleshooting.md)
