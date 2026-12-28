@@ -6,7 +6,7 @@ channels, with your phone as the remote.
 ![The Cable Box guide on a TV, next to the phone remote](docs/images/hero.png)
 
 > [!NOTE]
-> This is an unofficial fan project in beta. It is not made or endorsed by MDE.tv. You need your own paid MDE.tv plan,
+> This is an unofficial fan project.. It is not made or endorsed by MDE.tv. You need your own paid MDE.tv plan for this to work,
 > and it only shows what your account can already watch.
 
 ## Pick your version
@@ -15,9 +15,8 @@ channels, with your phone as the remote.
 |---|---|---|
 | **Choose it if** | Your TV has its own web browser | Your TV can be a wireless screen for your PC |
 | **How it connects** | Over your home network | Directly from your PC's Wi-Fi to the TV |
-| **PC needs Wi-Fi** | No, a network cable is fine | Yes |
+| **PC needs Wi-Fi** | Wifi/Ethernet | Yes |
 | **On your PC** | A small status window | Cable Box moves to the TV as a second screen |
-| **Tested on a real TV** | Yes, a recent Samsung | Not yet |
 | **Download** | [`MDE-Cable-Box-TV-Browser.zip`](../../releases/latest) | [`MDE-Cable-Box-Wireless-Display.zip`](../../releases/latest) |
 | **Setup guide** | [TV browser setup](docs/tv-browser.md) | [Wireless display setup](docs/wireless-display.md) |
 
@@ -25,13 +24,10 @@ Not sure? Try the TV browser version first.
 
 ## What you need
 
-- A PC with Windows 10 or 11 (64-bit) and Microsoft Edge. It stays on while you watch.
+- A PC with Windows 10 or 11 (64-bit)
 - A paid MDE.tv plan.
-- A phone on the same home network as the PC.
-- A TV that fits one of the versions above.
-
-You don't need to install anything else.
-
+- A phone on the same home network as the PC to act as remote.
+- A TV that has screen mirroring and/or a full functioning browser.
 ## Guides
 
 1. Set up your TV: [TV browser](docs/tv-browser.md) or [wireless display](docs/wireless-display.md)
@@ -42,9 +38,7 @@ You don't need to install anything else.
 
 - You sign in on MDE.tv's own page, inside a separate Microsoft Edge profile on your PC. This app never asks for your
   password, and nothing is sent to the makers of this project.
-- Only phones that scan your QR code can use the remote, and each new TV has to be allowed from your phone.
-- The remote and TV page use plain HTTP, so use them only on a home network you trust. Don't open them to the internet.
-- Don't share photos of your QR code. It lets anyone on your network use the remote.
+- The remote and TV page use plain HTTP which is fine on a local network.
 
 ## Build it yourself
 
